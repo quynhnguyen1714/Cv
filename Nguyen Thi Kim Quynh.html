@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV – Nguyen Thi Kim Quynh</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige-light:#f5f0e8; --beige-mid:#ede5d5; --beige-dark:#d6c9b0;
+    --accent:#8b6e4e; --accent-light:#b8966a;
+    --text-dark:#2c2318; --text-mid:#5a4a3a; --text-light:#8a7a6a;
+    --white:#fdfaf5; --line:#c9baa5;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--beige-light);font-family:'Jost',sans-serif;color:var(--text-dark);line-height:1.7;font-weight:300;transition:opacity .18s ease}
+  body.jp{font-family:'Noto Serif JP',sans-serif}
+
+  .lang-toggle{
+    position:fixed;bottom:2rem;right:2rem;z-index:999;
+    display:flex;align-items:center;
+    background:var(--text-dark);border-radius:40px;padding:5px;
+    box-shadow:0 8px 32px rgba(44,35,24,.4);gap:3px;
+  }
+  .lang-btn{
+    display:flex;align-items:center;gap:.45rem;
+    padding:.5rem 1.1rem;border:none;cursor:pointer;border-radius:30px;
+    font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    transition:all .3s;background:transparent;color:rgba(255,255,255,.4);
+    font-family:inherit;
+  }
+  .lang-btn.active{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(139,110,78,.4)}
+  .lang-btn .flag{font-size:.95rem}
+
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(245,240,232,.93);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 3rem;height:56px;
+  }
+  .nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.05rem;letter-spacing:.12em;color:var(--accent);font-style:italic}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-mid);text-decoration:none;font-weight:500;transition:color .25s}
+  .nav-links a:hover{color:var(--accent)}
+
+  #hero{
+    min-height:100vh;
+    background:linear-gradient(160deg,var(--beige-mid) 0%,var(--beige-light) 60%,var(--white) 100%);
+    display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    padding:80px 5rem 4rem;gap:4rem;position:relative;overflow:hidden;
+  }
+  #hero::before{content:'';position:absolute;top:-80px;right:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--beige-dark) 0%,transparent 70%);opacity:.5}
+  #hero::after{content:'';position:absolute;bottom:40px;left:8%;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--accent-light) 0%,transparent 70%);opacity:.12}
+  .hero-text{animation:fadeUp .8s ease both}
+  .hero-tag{display:inline-block;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;border-bottom:1px solid var(--accent-light);padding-bottom:.25rem}
+  .hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:300;line-height:1.15;color:var(--text-dark);margin-bottom:.4rem}
+  .hero-name span{color:var(--accent);font-style:italic}
+  .hero-jp{font-family:'Noto Serif JP',serif;font-size:1rem;color:var(--text-light);letter-spacing:.14em;margin-bottom:1.8rem}
+  .hero-tagline{font-size:.92rem;color:var(--text-mid);max-width:380px;border-left:2px solid var(--accent-light);padding-left:1rem;font-style:italic}
+  .hero-meta{margin-top:2rem;display:flex;flex-wrap:wrap;gap:1.2rem}
+  .meta-pill{display:flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.08em;color:var(--text-mid)}
+  .meta-pill svg{color:var(--accent)}
+  .hero-photo-wrap{display:flex;justify-content:center;align-items:center;animation:fadeUp .8s .2s ease both}
+  .photo-frame{position:relative;width:280px;height:360px}
+  .photo-frame::before{content:'';position:absolute;top:-14px;left:-14px;width:100%;height:100%;border:2px solid var(--accent-light);z-index:0}
+  .photo-placeholder{position:relative;z-index:1;width:100%;height:100%;overflow:hidden;background:var(--beige-dark)}
+  .photo-corner{position:absolute;bottom:-20px;right:-20px;z-index:2;width:80px;height:80px;background:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .photo-corner span{color:var(--white);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase}
+  .photo-corner strong{color:var(--white);font-size:1.1rem;font-weight:600}
+
+  section{padding:5rem 5rem}
+  section:nth-child(even){background:var(--white)}
+  .section-header{margin-bottom:3rem}
+  .section-tag{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.5rem}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:300;color:var(--text-dark);display:flex;align-items:center;gap:1rem}
+  .section-title::after{content:'';flex:1;max-width:120px;height:1px;background:var(--line)}
+  .section-sub{font-family:'Noto Serif JP',serif;font-size:.85rem;color:var(--text-light);margin-top:.3rem}
+
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem;align-items:start}
+  .about-text p{color:var(--text-mid);margin-bottom:1rem}
+  .about-info{display:flex;flex-direction:column;gap:1rem}
+  .info-row{display:flex;align-items:flex-start;gap:1rem;padding:.9rem 1.2rem;background:var(--beige-light);border-left:3px solid var(--accent-light)}
+  .info-label{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);white-space:nowrap;min-width:95px;padding-top:.1rem}
+  .info-val{font-size:.88rem;color:var(--text-dark)}
+
+  .resume-table{width:100%;border-collapse:collapse;font-size:.88rem}
+  .resume-table th{background:var(--accent);color:var(--white);padding:.75rem 1.2rem;text-align:left;font-weight:500;letter-spacing:.08em;font-size:.72rem;text-transform:uppercase}
+  .resume-table td{padding:.85rem 1.2rem;border-bottom:1px solid var(--line);color:var(--text-mid);vertical-align:top}
+  .resume-table tr:last-child td{border-bottom:none}
+  .resume-table tr:hover td{background:var(--beige-light)}
+  .resume-table .date{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--accent);white-space:nowrap}
+  .resume-table .inst{font-weight:500;color:var(--text-dark)}
+  .resume-table .det{font-size:.82rem;color:var(--text-light);margin-top:.2rem}
+  .resume-h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--accent);margin:0 0 1rem;font-weight:400}
+
+  .achiev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+  .achiev-card{background:var(--beige-light);border:1px solid var(--line);padding:1.8rem;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .achiev-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(139,110,78,.12)}
+  .achiev-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent-light)}
+  .achiev-icon{font-size:1.6rem;margin-bottom:.8rem}
+  .achiev-title{font-weight:500;color:var(--text-dark);margin-bottom:.4rem}
+  .achiev-body{font-size:.83rem;color:var(--text-light)}
+
+  .skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+  .skill-group-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--accent);margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+  .skill-bar-wrap{margin-bottom:1.1rem}
+  .skill-name{font-size:.82rem;letter-spacing:.06em;color:var(--text-mid);margin-bottom:.35rem;display:flex;justify-content:space-between}
+  .skill-bar{height:4px;background:var(--beige-dark);border-radius:2px;overflow:hidden}
+  .skill-fill{height:100%;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-light) 100%);border-radius:2px;animation:fillBar 1.2s ease both}
+  .lang-chips{display:flex;flex-wrap:wrap;gap:.8rem}
+  .lang-chip{padding:.55rem 1.2rem;border:1px solid var(--accent-light);font-size:.78rem;letter-spacing:.08em;color:var(--accent);background:transparent;cursor:default}
+  .lang-chip span{font-size:.68rem;color:var(--text-light);margin-left:.4rem}
+
+  .vision-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .vision-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.2vw,1.85rem);font-style:italic;line-height:1.55;color:var(--text-dark);border-left:3px solid var(--accent);padding-left:1.5rem}
+  .vision-list{list-style:none;display:flex;flex-direction:column;gap:1rem}
+  .vision-list li{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.2rem;background:var(--beige-light);border-bottom:1px solid var(--line)}
+  .vision-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--accent-light);line-height:1;min-width:28px}
+  .vision-text strong{display:block;font-size:.85rem;color:var(--text-dark);margin-bottom:.2rem}
+  .vision-text p{font-size:.8rem;color:var(--text-light)}
+
+  #contact{background:var(--accent)}
+  #contact .section-tag{color:var(--beige-dark)}
+  #contact .section-title{color:var(--white)}
+  #contact .section-title::after{background:rgba(255,255,255,.2)}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
+  .contact-card{background:rgba(255,255,255,.1);padding:1.5rem;border:1px solid rgba(255,255,255,.15);text-align:center;transition:background .2s}
+  .contact-card:hover{background:rgba(255,255,255,.18)}
+  .c-icon{font-size:1.5rem;margin-bottom:.6rem}
+  .c-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--beige-dark)}
+  .c-val{font-size:.88rem;color:var(--white);margin-top:.3rem}
+  footer{background:var(--text-dark);color:var(--text-light);text-align:center;padding:1.5rem;font-size:.72rem;letter-spacing:.1em}
+  footer em{color:var(--accent-light);font-style:normal}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fillBar{from{width:0}}
+
+  @media(max-width:900px){
+    nav{padding:0 1.5rem} .nav-links{gap:1.2rem}
+    #hero{grid-template-columns:1fr;padding:80px 2rem 3rem}
+    .hero-photo-wrap{order:-1} .photo-frame{width:200px;height:260px}
+    section{padding:3.5rem 2rem}
+    .about-grid,.skills-grid,.vision-wrap{grid-template-columns:1fr;gap:2rem}
+  }
+  @media(max-width:600px){
+    .nav-links{display:none} .hero-name{font-size:2rem}
+    .lang-toggle{bottom:1rem;right:1rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- LANG TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" id="btn-en" onclick="setLang('en')">
+    <span class="flag">🇺🇸</span> EN
+  </button>
+  <button class="lang-btn" id="btn-jp" onclick="setLang('jp')">
+    <span class="flag">🇯🇵</span> 日本語
+  </button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Nguyen Thi Kim Quynh</div>
+  <ul class="nav-links">
+    <li><a href="#about"      ><t en="About"        jp="自己紹介">About</t></a></li>
+    <li><a href="#resume"     ><t en="Résumé"        jp="履歴書">Résumé</t></a></li>
+    <li><a href="#achievements"><t en="Achievements" jp="実績">Achievements</t></a></li>
+    <li><a href="#skills"     ><t en="Skills"        jp="スキル">Skills</t></a></li>
+    <li><a href="#vision"     ><t en="Vision"        jp="ビジョン">Vision</t></a></li>
+    <li><a href="#contact"    ><t en="Contact"       jp="連絡先">Contact</t></a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <span class="hero-tag"><t en="Curriculum Vitae" jp="履歴書">Curriculum Vitae</t></span>
+    <h1 class="hero-name">Nguyen Thi<br><span>Kim Quynh</span></h1>
+    <p class="hero-jp">グエン　ティ　キム　クイン</p>
+    <p class="hero-tagline"><t en="Proactiveness · Continuous Improvement · Value Creation" jp="主体性・改善意識・価値創出">Proactiveness · Continuous Improvement · Value Creation</t></p>
+    <div class="hero-meta">
+      <span class="meta-pill">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <t en="Updated 2026" jp="2026年更新">Updated 2026</t>
+      </span>
+      <span class="meta-pill">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <t en="Binh Co, Ho Chi Minh, Vietnam" jp="ベトナム・ホーチミン市・ビンコー">Binh Co, Ho Chi Minh, Vietnam</t>
+      </span>
+      <span class="meta-pill">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+        <t en="Open to opportunities" jp="新しいチャンスを探しています">Open to opportunities</t>
+      </span>
+    </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="photo-frame">
+      <div class="photo-placeholder">
+        <img src="Image cv.jpeg" alt="Nguyen Thi Kim Quynh" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-tag"><t en="01 / Personal Introduction" jp="01 / 自己紹介">01 / Personal Introduction</t></span>
+    <h2 class="section-title"><t en="About Me" jp="自己紹介">About Me</t></h2>
+    <p class="section-sub"><t en="Who I am" jp="私について">Who I am</t></p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p><t en="I value the challenge of new experiences and growing through them."
+           jp="私は新しいことへの挑戦や、さまざまな経験を通して自分自身を成長させることを大切にしております。">I value the challenge of new experiences and growing through them.</t></p>
+      <p><t en="I majored in Business Administration at university. With the goal of strengthening my Japanese skills and applying that knowledge in the future, I went to Japan. After returning to Vietnam, I worked in fields related to my studies — but through that experience, my desire to challenge myself in a new field grew stronger, and I decided to enter the IT industry."
+           jp="大学では経営学を専攻し、将来的にその知識を活かせるよう、日本語力を高めることを目的として来日いたしました。日本から帰国後は、学んできた分野に関連する仕事を経験しましたが、その中でより新しい分野に挑戦したいという思いが強くなり、IT業界へ進むことを決意いたしました。">I majored in Business Administration at university. With the goal of strengthening my Japanese skills and applying that knowledge in the future, I went to Japan. After returning to Vietnam, I worked in fields related to my studies — but through that experience, my desire to challenge myself in a new field grew stronger, and I decided to enter the IT industry.</t></p>
+      <p><t en="Transitioning into a technical role without prior experience was never easy. I needed to constantly learn new skills and often faced significant challenges. However, I believed that this very environment would allow me to grow significantly, so I embraced every difficulty positively and steadily built my experience step by step."
+           jp="未経験から技術職に挑戦することは決して簡単ではなく、常に新しい知識を学び続ける必要があり、大きな壁を感じることもありました。しかし、その環境だからこそ自分自身を大きく成長させることができると感じ、困難を前向きに受け止めながら、一つひとつ着実に経験を積んでまいりました。">Transitioning into a technical role without prior experience was never easy. I needed to constantly learn new skills and often faced significant challenges. However, I believed that this very environment would allow me to grow significantly, so I embraced every difficulty positively and steadily built my experience step by step.</t></p>
+      <p><t en="Currently working as a Tester, I focus on contributing to quality improvement every day. Going forward, I aim never to be satisfied with the status quo — challenging various roles, finding where I can create the most value, and becoming someone who contributes to the organization over the long term."
+           jp="現在はTesterとして、品質向上に貢献することを意識しながら業務に取り組んでおります。今後も現状に満足せず、さまざまな役割に挑戦しながら、自分が最も価値を発揮できる分野を見つけ、長期的に組織へ貢献できる人材を目指しております。">Currently working as a Tester, I focus on contributing to quality improvement every day. Going forward, I aim never to be satisfied with the status quo — challenging various roles, finding where I can create the most value, and becoming someone who contributes to the organization over the long term.</t></p>
+    </div>
+    <div class="about-info">
+      <div class="info-row"><span class="info-label"><t en="Full Name" jp="氏名">Full Name</t></span><span class="info-val">Nguyen Thi Kim Quynh</span></div>
+      <div class="info-row"><span class="info-label">日本語名</span><span class="info-val" style="font-family:'Noto Serif JP',serif">グエン　ティ　キム　クイン</span></div>
+      <div class="info-row"><span class="info-label"><t en="Date of Birth" jp="生年月日">Date of Birth</t></span><span class="info-val"><t en="14 / 07 / 1997" jp="1997年07月14日">14 / 07 / 1997</t></span></div>
+      <div class="info-row"><span class="info-label"><t en="Gender" jp="性別">Gender</t></span><span class="info-val"><t en="Female" jp="女性">Female</t></span></div>
+      <div class="info-row"><span class="info-label"><t en="Nationality" jp="国籍">Nationality</t></span><span class="info-val"><t en="Vietnamese 🇻🇳" jp="ベトナム人 🇻🇳">Vietnamese 🇻🇳</t></span></div>
+      <div class="info-row"><span class="info-label"><t en="Address" jp="住所">Address</t></span><span class="info-val"><t en="Binh Co, Ho Chi Minh, Vietnam" jp="ベトナム・ホーチミン市・ビンコー">Binh Co, Ho Chi Minh, Vietnam</t></span></div>
+      <div class="info-row"><span class="info-label">Email</span><span class="info-val">quynh14797@gmail.com</span></div>
+      <div class="info-row"><span class="info-label"><t en="Phone" jp="電話番号">Phone</t></span><span class="info-val">+84 933 463 656</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME -->
+<section id="resume">
+  <div class="section-header">
+    <span class="section-tag"><t en="02 / Education &amp; Work Experience" jp="02 / 学歴・職歴">02 / Education &amp; Work Experience</t></span>
+    <h2 class="section-title"><t en="Résumé / 履歴書" jp="履歴書">Résumé / 履歴書</t></h2>
+    <p class="section-sub"><t en="Academic background &amp; career history" jp="学歴と職歴">Academic background &amp; career history</t></p>
+  </div>
+
+  <p class="resume-h3"><t en="🎓 Education — 学歴" jp="🎓 学歴">🎓 Education — 学歴</t></p>
+  <table class="resume-table" style="margin-bottom:2.5rem">
+    <thead><tr>
+      <th><t en="Period" jp="期間">Period</t></th>
+      <th><t en="Institution" jp="学校名">Institution</t></th>
+      <th><t en="Major / Notes" jp="専攻・備考">Major / Notes</t></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="date"><t en="09/2015 – 05/2019" jp="2015年09月〜2019年05月">09/2015 – 05/2019</t></td>
+        <td><div class="inst">HUTECH <t en="University" jp="大学">University</t></div><div class="det"><t en="Ho Chi Minh City, Vietnam" jp="HO CHI MINH市、ベトナム">Ho Chi Minh City, Vietnam</t></div></td>
+        <td><t en="Faculty of Economics" jp="経済学部">Faculty of Economics</t></td>
+      </tr>
+      <tr>
+        <td class="date"><t en="10/2019 – 03/2021" jp="2019年10月〜2021年03月">10/2019 – 03/2021</t></td>
+        <td><div class="inst"><t en="Meros Language School" jp="メロス言語学部">Meros Language School</t></div><div class="det"><t en="Japan" jp="日本">Japan</t></div></td>
+        <td><t en="Japanese Language" jp="日本語">Japanese Language</t></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="resume-h3"><t en="💼 Work Experience — 職歴" jp="💼 職歴">💼 Work Experience — 職歴</t></p>
+  <table class="resume-table">
+    <thead><tr>
+      <th><t en="Period" jp="期間">Period</t></th>
+      <th><t en="Company / Organization" jp="会社名・組織">Company / Organization</t></th>
+      <th><t en="Position &amp; Responsibilities" jp="役職・業務内容">Position &amp; Responsibilities</t></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="date"><t en="12/2023 – Present" jp="2023年12月〜現在">12/2023 – Present</t></td>
+        <td><div class="inst">Bravesoft Vietnam Corp.</div><div class="det"><t en="IT · Quality Assurance" jp="IT・品質保証">IT · Quality Assurance</t></div></td>
+        <td><strong><t en="QA Tester" jp="QAテスター">QA Tester</t></strong><br><span style="font-size:.82rem;color:var(--text-light)"><t en="• Manual Testing · Performance Testing · Automation Testing" jp="• 手動テスト · パフォーマンステスト · 自動化テスト">• Manual Testing · Performance Testing · Automation Testing</t></span></td>
+      </tr>
+      <tr>
+        <td class="date"><t en="08/2022 – 08/2023" jp="2022年08月〜2023年08月">08/2022 – 08/2023</t></td>
+        <td><div class="inst">DAI HOA COMPANY LIMITED</div><div class="det"><t en="Trade · Commerce" jp="商社・貿易">Trade · Commerce</t></div></td>
+        <td><strong><t en="Sales Department" jp="営業部">Sales Department</t></strong><br><span style="font-size:.82rem;color:var(--text-light)"><t en="• Sales operations · Customer relations · Business development" jp="• 営業業務 · 顧客対応 · ビジネス開発">• Sales operations · Customer relations · Business development</t></span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header">
+    <span class="section-tag"><t en="03 / Achievements &amp; Certifications" jp="03 / 資格・実績">03 / Achievements &amp; Certifications</t></span>
+    <h2 class="section-title"><t en="Achievements" jp="資格・実績">Achievements</t></h2>
+    <p class="section-sub"><t en="Certificates &amp; milestones" jp="資格と成果">Certificates &amp; milestones</t></p>
+  </div>
+  <div class="achiev-grid">
+    <div class="achiev-card">
+      <div class="achiev-icon">🏆</div>
+      <div class="achiev-title"><t en="Most Brave Person Award" jp="最も勇敢な人物賞">Most Brave Person Award</t></div>
+      <div class="achiev-body"><t en="Recognized for outstanding courage and determination. Year: 2026." jp="卓越した勇気と決意が認められ表彰されました。年度：2026年。">Recognized for outstanding courage and determination. Year: 2026.</t></div>
+    </div>
+    <div class="achiev-card">
+      <div class="achiev-icon">📜</div>
+      <div class="achiev-title"><t en="Japanese Language Proficiency" jp="日本語能力試験">Japanese Language Proficiency</t></div>
+      <div class="achiev-body"><t en="JLPT N2 — Upper-intermediate level Japanese. Certified by the Japan Foundation." jp="日本語能力試験 N2合格。上級中間レベルの日本語能力を証明。国際交流基金認定。">JLPT N2 — Upper-intermediate level Japanese. Certified by the Japan Foundation.</t></div>
+    </div>
+    <div class="achiev-card">
+      <div class="achiev-icon">📋</div>
+      <div class="achiev-title"><t en="Internship Certificate in Japan" jp="日本インターンシップ修了証">Internship Certificate in Japan</t></div>
+      <div class="achiev-body"><t en="日本でインターンシップ習得 — Completed an internship program in Japan, gaining practical experience in a Japanese professional environment." jp="日本でインターンシップ習得。日本のプロフェッショナルな職場環境での実務経験を修了・取得。">日本でインターンシップ習得 — Completed an internship program in Japan, gaining practical experience in a Japanese professional environment.</t></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-tag"><t en="04 / Skills &amp; Competencies" jp="04 / スキル・能力">04 / Skills &amp; Competencies</t></span>
+    <h2 class="section-title"><t en="Skills" jp="スキル">Skills</t></h2>
+    <p class="section-sub"><t en="Technical &amp; soft skills" jp="専門スキルとソフトスキル">Technical &amp; soft skills</t></p>
+  </div>
+  <div class="skills-grid">
+    <div>
+      <div class="skill-group-title"><t en="🔧 Technical Skills" jp="🔧 専門スキル">🔧 Technical Skills</t></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name"><span><t en="Manual Testing" jp="手動テスト">Manual Testing</t></span><span>80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name"><span><t en="Performance Testing" jp="パフォーマンステスト">Performance Testing</t></span><span>60%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name"><span><t en="Automation Testing" jp="自動化テスト">Automation Testing</t></span><span>10%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:10%"></div></div>
+      </div>
+
+      <div class="skill-group-title" style="margin-top:2rem"><t en="💬 Languages" jp="💬 語学力">💬 Languages</t></div>
+      <div class="lang-chips">
+        <div class="lang-chip">🇻🇳 Vietnamese <span><t en="Native" jp="母国語">Native</t></span></div>
+        <div class="lang-chip">🇯🇵 日本語 <span><t en="JLPT N2" jp="N2合格">JLPT N2</t></span></div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title"><t en="🤝 Soft Skills" jp="🤝 ソフトスキル">🤝 Soft Skills</t></div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name"><span><t en="Teamwork" jp="チームワーク">Teamwork</t></span><span>90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name"><span><t en="Time Management" jp="時間管理">Time Management</t></span><span>85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name"><span><t en="Communication &amp; Presentation" jp="コミュニケーション・プレゼン">Communication &amp; Presentation</t></span><span>70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-bar-wrap">
+        <div class="skill-name"><span><t en="Problem Solving" jp="問題解決能力">Problem Solving</t></span><span>50%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+      </div>
+
+      <div class="skill-group-title" style="margin-top:2rem"><t en="🌸 Hobbies &amp; Interests" jp="🌸 趣味・関心">🌸 Hobbies &amp; Interests</t></div>
+      <div class="lang-chips">
+        <div class="lang-chip"><t en="Travel" jp="旅行">Travel</t></div>
+        <div class="lang-chip"><t en="Languages" jp="語学">Languages</t></div>
+        <div class="lang-chip"><t en="Handmade" jp="ハンドメイド">Handmade</t></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="section-header">
+    <span class="section-tag"><t en="05 / Goals &amp; Direction" jp="05 / 目標・方向性">05 / Goals &amp; Direction</t></span>
+    <h2 class="section-title">Vision</h2>
+    <p class="section-sub"><t en="Where I am headed" jp="将来のビジョン">Where I am headed</t></p>
+  </div>
+  <div class="vision-wrap">
+    <div class="vision-quote">
+      <t en='"I believe in the power of perseverance, continuous learning, and passion — to turn dreams into reality."'
+         jp='「夢を現実に変えるために、粘り強さ、継続的な学習、そして情熱の力を信じています。」'>"I believe in the power of perseverance, continuous learning, and passion — to turn dreams into reality."</t>
+    </div>
+    <ul class="vision-list">
+      <li>
+        <span class="vision-num">01</span>
+        <div class="vision-text">
+          <strong><t en="Short-term Goal (1–2 years)" jp="短期目標（1〜2年）">Short-term Goal (1–2 years)</t></strong>
+          <p><t en="In the short term, I aim to further deepen my expertise as a QA/Tester — not only finding defects but preventing risks from the early stages of the development process and contributing to quality improvement. I also seek to deepen my business understanding and strengthen project management and cross-team collaboration skills to approach my work from a broader perspective. Furthermore, I aim to effectively leverage AI within my work to improve testing efficiency and quality. Beyond simply automating repetitive tasks, I intend to use AI to enhance the accuracy of analysis and issue detection, striving toward a more productive way of working."
+               jp="短期的には、QA・Testerとしての専門性をさらに高め、不具合を見つけるだけでなく、開発プロセスの段階からリスクを防ぎ、品質向上に貢献できる人材を目指しております。また、業務理解を深めるとともに、プロジェクト管理や他部署との連携力を強化し、より広い視点で業務に取り組めるようになりたいと考えております。さらに、AIを業務の中で効果的に活用し、テスト効率の向上や品質改善につなげていきたいと考えております。単純な作業の自動化だけでなく、分析や課題発見の精度向上にもAIを活かし、より生産性の高い働き方を実現できるよう取り組んでまいります。">In the short term, I aim to further deepen my expertise as a QA/Tester — not only finding defects but preventing risks from the early stages of the development process and contributing to quality improvement. I also seek to deepen my business understanding and strengthen project management and cross-team collaboration skills to approach my work from a broader perspective. Furthermore, I aim to effectively leverage AI within my work to improve testing efficiency and quality. Beyond simply automating repetitive tasks, I intend to use AI to enhance the accuracy of analysis and issue detection, striving toward a more productive way of working.</t></p>
+        </div>
+      </li>
+      <li>
+        <span class="vision-num">02</span>
+        <div class="vision-text">
+          <strong><t en="Long-term Vision" jp="長期的なビジョン">Long-term Vision</t></strong>
+          <p><t en="In the long term, I aspire to go beyond QA and challenge various roles — BrSE, PM, process improvement — to find where I can contribute most effectively. I aim to drive overall project efficiency and quality improvement, creating lasting value for the organization."
+               jp="長期的には、QAだけに限らず、BrSE・PM・業務改善など様々なポジションに挑戦し、自分自身が最も価値を発揮できる役割を見つけたいと考えております。単なる業務遂行にとどまらず、プロジェクト全体の効率化や品質向上に貢献し、組織にとって長期的な価値を生み出せる存在を目指しております。">In the long term, I aspire to go beyond QA and challenge various roles — BrSE, PM, process improvement — to find where I can contribute most effectively. I aim to drive overall project efficiency and quality improvement, creating lasting value for the organization.</t></p>
+        </div>
+      </li>
+      <li>
+        <span class="vision-num">03</span>
+        <div class="vision-text">
+          <strong><t en="Core Values" jp="コアバリュー">Core Values</t></strong>
+          <p><t en="I cherish proactivity, a continuous improvement mindset, and adaptability. I believe quality is built not only by final outcomes but through daily work processes, team collaboration, and individual accountability. I always strive to find better ways and take actions that contribute to the team's overall success."
+               jp="私は、主体性・継続的な改善意識・柔軟な適応力を大切にしております。品質は最終結果だけではなく、日々の業務プロセスやチーム間の円滑な連携、一人ひとりの責任感によって作られるものだと考えております。そのため、常により良い方法を考え、チーム全体の成果につながる行動を意識しております。">I cherish proactivity, a continuous improvement mindset, and adaptability. I believe quality is built not only by final outcomes but through daily work processes, team collaboration, and individual accountability. I always strive to find better ways and take actions that contribute to the team's overall success.</t></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-tag"><t en="06 / Get in Touch" jp="06 / 連絡先">06 / Get in Touch</t></span>
+    <h2 class="section-title"><t en="Contact" jp="連絡先">Contact</t></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="c-icon">📧</div><div class="c-label">Email</div><div class="c-val">quynh14797@gmail.com</div></div>
+    <div class="contact-card"><div class="c-icon">📱</div><div class="c-label"><t en="Phone" jp="電話番号">Phone</t></div><div class="c-val">+84 933 463 656</div></div>
+    <div class="contact-card"><div class="c-icon">📍</div><div class="c-label"><t en="Location" jp="所在地">Location</t></div><div class="c-val"><t en="Binh Co, Ho Chi Minh, Vietnam" jp="ベトナム・ホーチミン市・ビンコー">Binh Co, Ho Chi Minh, Vietnam</t></div></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <em>Nguyen Thi Kim Quynh</em> · グエン　ティ　キム　クイン · <t en="All rights reserved" jp="全著作権所有">All rights reserved</t></p>
+</footer>
+
+<script>
+let lang = 'en';
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l === 'jp' ? 'ja' : 'en';
+  document.body.classList.toggle('jp', l === 'jp');
+
+  document.querySelectorAll('t').forEach(el => {
+    const val = el.getAttribute(l);
+    if (val) el.textContent = val;
+  });
+
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  document.getElementById('btn-jp').classList.toggle('active', l === 'jp');
+
+  document.body.style.opacity = '0.6';
+  requestAnimationFrame(() => requestAnimationFrame(() => { document.body.style.opacity = '1'; }));
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section:not(#hero)').forEach(s => {
+  s.style.cssText += 'opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease';
+  io.observe(s);
+});
+</script>
+</body>
+</html>
